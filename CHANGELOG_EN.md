@@ -15,6 +15,7 @@
 
 ### Bug Fixes
 
+- fix: |Deployment| Fix the Cloudflare Git / Workers Builds deployment config so the root `wrangler.jsonc` now points directly to `worker/src/worker.ts` and only serves `frontend/dist`, preventing `frontend` source files and `node_modules` from being uploaded as assets and avoiding `Failed to resolve module specifier "vue"` or `Asset too large`
 - fix: |Admin| Hash address passwords in the frontend before admin reset requests, and make the backend accept and store only the hash instead of plaintext
 - fix: |Address| Stop returning stored address password hashes from the admin address list and user bound-address list APIs to avoid exposing sensitive fields
 - fix: |Address| Normalize whitespace and casing for configured domains, inbound recipient domains, and prefixes across `DOMAINS`, `DEFAULT_DOMAINS`, `USER_ROLES.domains`, random subdomains, forwarding rules, SMTP, and `SEND_MAIL` domain matching, preserve blank-domain catch-all forwarding rules, and clarify that empty `DEFAULT_DOMAINS` / role domains fall back to `DOMAINS`, to avoid create, receive, forward, or send failures caused by mixed-case configuration or inbound recipient domains (issue #926)
