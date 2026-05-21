@@ -15,6 +15,7 @@
 
 ### Bug Fixes
 
+- fix: |部署| 修正 Cloudflare Git / Workers Builds 部署配置，根目录 `wrangler.jsonc` 现在直接指向 `worker/src/worker.ts` 并只发布 `frontend/dist`，避免把 `frontend` 源码与 `node_modules` 当作 assets 上传导致 `Failed to resolve module specifier "vue"` 或 `Asset too large`
 - fix: |Admin| 管理员重置邮箱地址密码时改为前端 SHA-256 后提交，后端只接受并存储哈希值，避免该接口继续接收明文密码
 - fix: |Address| 管理员邮箱地址列表与用户绑定地址列表不再返回已存储的地址密码哈希值，避免列表接口暴露敏感字段
 - fix: |Address| 统一规范化配置域名、收件地址域名与前缀的空白和大小写，覆盖 `DOMAINS`、`DEFAULT_DOMAINS`、`USER_ROLES.domains`、随机子域名、转发规则、SMTP 与 `SEND_MAIL` 域名匹配，保留转发规则空域名 catch-all 行为，并明确空 `DEFAULT_DOMAINS` / 角色域名回退到 `DOMAINS` 的行为，避免大小写配置或入站收件域名导致创建、收件、转发或发信失败（issue #926）

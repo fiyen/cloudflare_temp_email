@@ -121,6 +121,21 @@ binding = "ASSETS"
 run_worker_first = true
 ```
 
+### Deploy from a Git repository in the Cloudflare dashboard
+
+If you use **Workers Builds** in the Cloudflare dashboard to connect this Git repository directly, make sure the frontend is built before deploying the Worker. The root `wrangler.jsonc` now points assets to `frontend/dist`; do not publish the `frontend` source directory as assets. Otherwise the browser may load `/src/main.js` directly and fail with `Failed to resolve module specifier "vue"`, or Wrangler may scan `frontend/node_modules` and fail with `Asset too large`.
+
+Recommended settings:
+
+```text
+Root directory: /
+Build command: corepack enable && cd frontend && pnpm install --no-frozen-lockfile && pnpm build:pages && cd ../worker && pnpm install --no-frozen-lockfile
+Deploy command: npx wrangler deploy
+Version command: npx wrangler versions upload
+```
+
+If you need a custom `worker/wrangler.toml`, change the deploy / version commands to `cd worker && pnpm wrangler deploy --config wrangler.toml` and `cd worker && pnpm wrangler versions upload --config wrangler.toml`.
+
 ## Telegram Bot Configuration
 
 > [!NOTE]

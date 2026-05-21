@@ -121,6 +121,21 @@ binding = "ASSETS"
 run_worker_first = true
 ```
 
+### 通过 Cloudflare 控制台连接 Git 仓库部署
+
+如果使用 Cloudflare 控制台的 **Workers Builds** 直接连接 Git 仓库，请确保先构建前端，再部署 Worker。仓库根目录的 `wrangler.jsonc` 已经指向 `frontend/dist`，不要把 `frontend` 源码目录作为 assets 发布，否则浏览器会直接加载 `/src/main.js` 并出现 `Failed to resolve module specifier "vue"`，或者 Wrangler 扫描 `frontend/node_modules` 导致 `Asset too large`。
+
+推荐配置：
+
+```text
+Root directory: /
+Build command: corepack enable && cd frontend && pnpm install --no-frozen-lockfile && pnpm build:pages && cd ../worker && pnpm install --no-frozen-lockfile
+Deploy command: npx wrangler deploy
+Version command: npx wrangler versions upload
+```
+
+如果需要使用自定义 `worker/wrangler.toml`，请把 deploy / version 命令改成 `cd worker && pnpm wrangler deploy --config wrangler.toml` 和 `cd worker && pnpm wrangler versions upload --config wrangler.toml`。
+
 ## Telegram Bot 配置
 
 > [!NOTE]
